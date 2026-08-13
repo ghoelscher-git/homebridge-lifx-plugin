@@ -8,6 +8,7 @@ export class LifxPlatformAccessory {
   private adaptiveLightingController;
   private bulb;
   private isOnline = false;  // offline until Init() succeeds
+  private consecutivePollFailures = 0;
 
   public readonly lightId: string;
 
@@ -172,6 +173,7 @@ export class LifxPlatformAccessory {
       return;
     }
     this.isOnline = true;
+    this.consecutivePollFailures = 0;
     this.resetWatcher();
     this.platform.log.info('Device online:', this.bulb.getName());
   }
@@ -180,10 +182,16 @@ export class LifxPlatformAccessory {
     this.watcher = setInterval(() => {
       this.bulb.updateStates((reachable) => {
         if (!reachable) {
-          // Lampe antwortet nicht mehr – sofort offline schalten.
-          // setOffline() stoppt auch diesen Watcher.
-          this.setOffline();
+          this.consecutivePollFailures++;
+          const tolerance = this.platform.config.lightOfflineTolerance ?? 3;
+          if (this.consecutivePollFailures >= tolerance) {
+            this.setOffline();
+          }
           return;
+        }
+        this.consecutivePollFailures = 0;
+        if (!this.isOnline) {
+          this.setOnline();
         }
         this.updateLightbulbCharacteristics();
         this.platform.log.debug('updated', this.bulb.getName());

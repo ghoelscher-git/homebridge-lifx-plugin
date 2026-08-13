@@ -11,6 +11,7 @@ export class LifxPlatformSwitchAccessory {
   private device;
   private readonly index;
   private isOnline = false;  // offline until Init() succeeds
+  private consecutivePollFailures = 0;
 
   public readonly lightId: string;
 
@@ -120,6 +121,7 @@ export class LifxPlatformSwitchAccessory {
       return;
     }
     this.isOnline = true;
+    this.consecutivePollFailures = 0;
     this.resetWatcher();
     this.platform.log.info('Device online:', this.getName());
   }
@@ -128,8 +130,16 @@ export class LifxPlatformSwitchAccessory {
     this.watcher = setInterval(() => {
       this.device.updateStates(this.index, (reachable) => {
         if (!reachable) {
-          this.setOffline();
+          this.consecutivePollFailures++;
+          const tolerance = this.platform.config.lightOfflineTolerance ?? 3;
+          if (this.consecutivePollFailures >= tolerance) {
+            this.setOffline();
+          }
           return;
+        }
+        this.consecutivePollFailures = 0;
+        if (!this.isOnline) {
+          this.setOnline();
         }
         this.updateLightbuldCharacteristics();
         this.platform.log.debug('updated', this.getName());

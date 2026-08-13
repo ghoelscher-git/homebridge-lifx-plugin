@@ -121,7 +121,7 @@ You can now create exceptions for your bulbs that should not be registered with 
 |-----------------------|--------|-----------|--------------|---|-----------
 |Default Route          |`default`  |`string`   |ip|0.0.0.0   |Default route address to bind the udp connection to 
 |Broadcast Address          |`broadcast`  |`string`   |ip|255.255.255.255   |Broadcast address of your network to detect bulbs automatically
-|Offline Tolerance   |`lightOfflineTolerance`  |`integer`  |1...∞    |3|A light is offline if not seen for the given amount of discoveries
+|Offline Tolerance   |`lightOfflineTolerance`  |`integer`  |1...∞    |3|Number of consecutive missed responses before a light is marked offline
 |Handler Timeout               |`messageHandlerTimeout`  |`integer`  |100...∞       |45000|In ms, if not answer in time an error is provided to get methods
 |Resend Packet Delay    |`resendPacketDelay`  |`integer`  |50...∞       |150|Delay between packages if light did not receive a packet
 |Resend Packet Max Times         |`resendMaxTimes`  |`integer`  |0...∞       |3|Resend packages x times if light did not receive a packet

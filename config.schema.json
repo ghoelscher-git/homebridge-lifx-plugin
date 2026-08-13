@@ -52,7 +52,7 @@
         "type": "integer",
         "default": 3,
         "minimum": 1,
-        "description": "A light is offline if not seen for the given amount of discoveries"
+        "description": "Number of consecutive missed responses before a light is marked offline"
       },
       "messageHandlerTimeout": {
         "title": "Handler Timeout",
