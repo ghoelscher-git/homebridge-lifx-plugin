@@ -19,7 +19,7 @@ export class LifxPlatformAccessory {
   ) {
 
     this.lightId = light.id;
-    this.bulb = new Bulb(light, settings);
+    this.bulb = new Bulb(light, settings, this.platform.api.hap);
     this.service = this.Accessory.getService(this.platform.Service.Lightbulb) || this.Accessory.addService(this.platform.Service.Lightbulb);
 
     // Register onGet immediately so HomeKit gets SERVICE_COMMUNICATION_FAILURE
