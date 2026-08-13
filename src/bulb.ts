@@ -96,11 +96,11 @@ export default class Bulb{
     return isFinite(max) ? max : 9000;
   }
 
-  public getMinColorTemperatur(){
+  public getMinColorTemperature(){
     return Math.floor(Bulb.convertKelvinMirek(this.getMaxKelvin()));
   }
 
-  public getMaxColorTemperatur(){
+  public getMaxColorTemperature(){
     return Math.ceil(Bulb.convertKelvinMirek(this.getMinKelvin()));
   }
 
@@ -238,9 +238,9 @@ export default class Bulb{
     return this.States.color.saturation;
   }
 
-  getColorTemperatur(){
+  getColorTemperature(){
     const mired = Bulb.convertKelvinMirek(this.States.color.kelvin);
-    return Math.min(Math.max(this.getMinColorTemperatur(), mired), this.getMaxColorTemperatur());
+    return Math.min(Math.max(this.getMinColorTemperature(), mired), this.getMaxColorTemperature());
   }
 
   private assignUpgrades(){

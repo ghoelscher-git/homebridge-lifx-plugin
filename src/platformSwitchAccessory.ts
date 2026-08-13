@@ -93,7 +93,7 @@ export class LifxPlatformSwitchAccessory {
   }
 
   handleError(err){
-    this.platform.log.warn('Bulb ' + this.getName() + ' throughs error', err);
+    this.platform.log.warn('Bulb ' + this.getName() + ' threw an error', err);
   }
 
   private markNotResponding() {
@@ -131,7 +131,7 @@ export class LifxPlatformSwitchAccessory {
           this.setOffline();
           return;
         }
-        this.updateLightbuldCharacteristics();
+        this.updateLightbulbCharacteristics();
         this.platform.log.debug('updated', this.getName());
       });
     }, 5000);
@@ -144,7 +144,7 @@ export class LifxPlatformSwitchAccessory {
     this.watchState();
   }
 
-  async updateLightbuldCharacteristics(){
+  async updateLightbulbCharacteristics(){
     if (!this.isOnline) {
       return;
     }

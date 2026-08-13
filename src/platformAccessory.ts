@@ -72,7 +72,7 @@ export class LifxPlatformAccessory {
 
     if (this.bulb.hasKelvin()) {
       this.service.getCharacteristic(this.platform.Characteristic.ColorTemperature)
-        .setProps({ minValue: this.bulb.getMinColorTemperatur(), maxValue: this.bulb.getMaxColorTemperatur() })
+        .setProps({ minValue: this.bulb.getMinColorTemperature(), maxValue: this.bulb.getMaxColorTemperature() })
         .onSet(this.setKelvin.bind(this));
 
       if (this.adaptiveLightingSupport()) {
@@ -133,7 +133,7 @@ export class LifxPlatformAccessory {
   }
 
   handleError(err){
-    this.platform.log.warn('Bulb ' + this.bulb.getName() + ' throughs error', err);
+    this.platform.log.warn('Bulb ' + this.bulb.getName() + ' threw an error', err);
   }
 
   /**
@@ -237,7 +237,7 @@ export class LifxPlatformAccessory {
   }
 
   updateKelvin (){
-    this.service.updateCharacteristic(this.platform.Characteristic.ColorTemperature, this.bulb.getColorTemperatur());
+    this.service.updateCharacteristic(this.platform.Characteristic.ColorTemperature, this.bulb.getColorTemperature());
   }
 
   // Checks homebridge version to see if Adaptive Lighting is supported
