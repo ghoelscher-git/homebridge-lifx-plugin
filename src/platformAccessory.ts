@@ -162,8 +162,6 @@ export class LifxPlatformAccessory {
       return;
     }
     this.isOnline = false;
-    clearInterval(this.watcher);
-    this.watcher = undefined;
     this.markNotResponding();
     this.platform.log.info('Device offline:', this.bulb.getName());
   }
